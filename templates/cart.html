@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart | Vijay Store{% endblock %}
+
+{% block content %}
+
+<section class="products-section">
+
+    <p class="tagline">YOUR SHOPPING</p>
+    <h2>Shopping Cart 🛒</h2>
+
+    {% if cart_items %}
+
+    <div class="cart-container">
+
+        {% for item in cart_items %}
+        <div class="cart-item">
+
+            <img src="{{ item.image }}" alt="{{ item.name }}">
+
+            <div class="cart-item-info">
+                <h3>{{ item.name }}</h3>
+                <p>Price: ₹{{ "{:,}".format(item.price) }}</p>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p class="price">Subtotal: ₹{{ "{:,}".format(item.subtotal) }}</p>
+                <a href="/remove-from-cart/{{ item.id }}" class="remove-btn">Remove</a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+        <div class="cart-total">
+            <h2>Total: ₹{{ "{:,}".format(total) }}</h2>
+            <a href="/checkout" class="add-btn">Proceed to Checkout →</a>
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-cart">
+        <h2>Your cart is empty!</h2>
+        <p>Add some products to start shopping.</p>
+        <a href="/products" class="add-btn">Continue Shopping</a>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

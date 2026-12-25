@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vijay Store | Online Shopping</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">VIJAY<span>STORE</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/about">About</a>
+    </nav>
+    <a href="/cart" class="cart-link">🛒 Cart ({{ cart_count }})</a>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">WELCOME TO VIJAY STORE</p>
+        <h1>Discover Amazing<br>Products For You</h1>
+        <p>Upgrade your lifestyle with our latest electronics and accessories.</p>
+        <a href="/products" class="shop-btn">Shop Now →</a>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800" alt="Electronics">
+    </div>
+</section>
+
+<section class="products-section">
+    <div class="section-heading">
+        <div>
+            <p class="tagline">OUR COLLECTION</p>
+            <h2>Featured Products</h2>
+        </div>
+        <a href="/products" class="view-all">View All →</a>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="/product/{{ product.id }}">
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+            </a>
+            <div class="product-info">
+                <p class="category">{{ product.category }}</p>
+                <h3>{{ product.name }}</h3>
+                <p class="price">₹{{ "{:,}".format(product.price) }}</p>
+                <a href="/add-to-cart/{{ product.id }}" class="add-btn">Add to Cart +</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<footer>
+    <h2>VIJAY STORE</h2>
+    <p>Your destination for quality electronics and accessories.</p>
+    <p>© 2026 Vijay Store. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

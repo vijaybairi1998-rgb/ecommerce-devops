@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}All Products | Vijay Store{% endblock %}
+
+{% block content %}
+
+<section class="products-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">EXPLORE OUR COLLECTION</p>
+            <h2>All Products</h2>
+        </div>
+    </div>
+
+    <form action="/products" method="GET" class="search-form">
+        <input type="text" name="search" placeholder="Search products..." value="{{ request.args.get('search', '') }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="/product/{{ product.id }}">
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+            </a>
+
+            <div class="product-info">
+                <p class="category">{{ product.category }}</p>
+                <h3>{{ product.name }}</h3>
+                <p class="price">₹{{ "{:,}".format(product.price) }}</p>
+                <a href="/product/{{ product.id }}" class="add-btn">View Details</a>
+                <a href="/add-to-cart/{{ product.id }}" class="add-btn">Add to Cart +</a>
+            </div>
+        </div>
+        {% else %}
+        <p>No products found. Try another search.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}
