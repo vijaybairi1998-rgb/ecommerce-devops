@@ -43,7 +43,18 @@ PY
                 '''
             }
         }
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'sonar-scanner'
 
+                    withSonarQubeEnv('sonarqube-cloud') {
+                        sh "${scannerHome}/bin/sonar-scanner"
+                          
+                    }
+                }
+            }
+        }
         stage('Docker Build') {
             steps {
                 sh 'docker build -t ecommerce-app:v2 .'
@@ -60,4 +71,4 @@ PY
             }
         }
     }
-}
+ }
