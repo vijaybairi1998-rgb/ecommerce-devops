@@ -49,7 +49,7 @@ PY
             def scannerHome = tool 'sonar-scanner'
 
             withSonarQubeEnv('sonarqube-cloud') {
-                withEnv(['SONAR_SCANNER_JAVA_OPTS=-Xmx256m']) {
+                withEnv(['SONAR_SCANNER_JAVA_OPTS=-Xmx512m']) {
                     sh "${scannerHome}/bin/sonar-scanner"
                 }
             }
